@@ -1,0 +1,29 @@
+# Folder ini menyimpan file yang diupload aslab (modul, soal LP/LA).
+# Baris di bawah mencegah file apapun di folder ini (termasuk kalau ada
+# yang berhasil upload .php menyamar jadi .pdf) dieksekusi sebagai script
+# PHP oleh server - jadi paling banter cuma bisa didownload sebagai file
+# biasa, tidak bisa "dijalankan".
+
+# Apache 2.4+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|cgi|sh|exe)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Apache 2.2 (fallback, kalau XAMPP/server-nya masih versi lama)
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|cgi|sh|exe)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Jaga-jaga tambahan: matikan eksekusi PHP di folder ini kalau modul php
+# Apache-nya mendukung directive ini.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
