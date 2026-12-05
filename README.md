@@ -73,13 +73,3 @@ labsi/
   (XAMPP: `C:\xampp\php\logs\php_error_log`).
 - Proses yang menyentuh beberapa tabel (daftar akun + enroll, simpan nilai) memakai transaksi + rollback.
 - Mode debug ada di `APP_DEBUG` pada `config/database.php`. Biarkan `false` saat demo.
-
-## Membangun ulang Tailwind (opsional)
-
-`css/tailwind.css` sudah jadi. Hanya kalau kamu menambah class Tailwind baru di file PHP/JS:
-
-```
-cd tools/tailwind
-npm install
-npm run build
-```
