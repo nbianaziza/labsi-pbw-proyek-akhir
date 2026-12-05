@@ -25,7 +25,7 @@ database `labsi`). Kalau MySQL kamu memakai password, ubah `DB_PASS` di file itu
 |-----------|------------|---------------------------------|
 | Admin     | `ADMIN001` | kelola seluruh data             |
 | Aslab     | `ASLAB001` | modul, soal, nilai, pengumuman  |
-| Mahasiswa | `50421003` | contoh akun mahasiswa (3KA32)   |
+| Mahasiswa | `50421001` | contoh akun mahasiswa (3KA32)   |
 
 Akun mahasiswa dummy lain: `50421001` sampai `50421006`.
 
