@@ -1,0 +1,203 @@
+/* ==========================================================================
+   LabSI - css/style.css
+   Bahasa   : CSS
+   Deskripsi: Gaya tambahan di luar utility class Tailwind - variabel warna
+              tema LabSI, scrollbar kustom, animasi kecil, dan beberapa
+              komponen yang lebih rapi ditulis sebagai CSS murni.
+   ========================================================================== */
+
+:root {
+    --labsi-primary: #6d28d9;   /* ungu utama (purple-700) */
+    --labsi-primary-dark: #4c1d95; /* purple-900 */
+    --labsi-primary-light: #ede9fe; /* purple-100 */
+    --labsi-accent: #a855f7;    /* purple-500 */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background-color: #f6f5fb;
+}
+
+/* Scrollbar kustom */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f0f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #c4b5fd;
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--labsi-accent);
+}
+
+/* Logo lambang Gunadarma di navbar */
+.logo-gunadarma {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Kartu dashboard dengan hover halus */
+.card-hover {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -8px rgba(109, 40, 217, 0.25);
+}
+
+/* Link menu navbar publik (index.php) - warna berubah ungu saat aktif/di klik */
+.nav-publik-link {
+    transition: color 0.15s ease;
+}
+.nav-publik-link.active {
+    color: var(--labsi-primary);
+    font-weight: 600;
+}
+
+/* Pengaman tampilan di layar kecil (HP) supaya tidak ada elemen yang
+   membuat halaman bisa di-scroll ke samping */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Sidebar item aktif */
+.sidebar-link.active {
+    background-color: var(--labsi-primary);
+    color: #ffffff;
+}
+.sidebar-link:not(.active):hover {
+    background-color: var(--labsi-primary-light);
+    color: var(--labsi-primary-dark);
+}
+
+/* Badge status */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+.badge-penting   { background: #fee2e2; color: #b91c1c; }
+.badge-informasi { background: #dbeafe; color: #1d4ed8; }
+.badge-pending   { background: #fef3c7; color: #b45309; }
+.badge-disetujui,
+.badge-selesai   { background: #dcfce7; color: #15803d; }
+.badge-ditolak   { background: #fee2e2; color: #b91c1c; }
+.badge-lulus       { background: #dcfce7; color: #15803d; }
+.badge-tidak-lulus { background: #fee2e2; color: #b91c1c; }
+
+/* Animasi masuk halus untuk konten halaman */
+.fade-in {
+    animation: fadeIn 0.35s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sidebar mobile (disembunyikan di layar kecil, dibuka lewat JS) */
+@media (max-width: 1024px) {
+    #sidebar {
+        position: fixed;
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        height: 100vh;
+    }
+    #sidebar.open {
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================================================
+   Opsi jawaban latihan soal (A/B/C/D) - tampil seperti tombol yang dipencet
+   Radio bawaan disembunyikan, kotak label yang jadi tombolnya.
+   ========================================================================== */
+
+/* Sembunyikan radio bawaan tapi tetap terbaca screen reader & tetap required */
+.opsi-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Kotak tombol jawaban */
+.opsi-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 2px solid #f1f0f9;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    color: #4b5563;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+}
+
+/* Huruf A/B/C/D di sebelah kiri */
+.opsi-huruf {
+    flex-shrink: 0;
+    height: 28px;
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f1f0f9;
+    color: #6b7280;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: all 0.15s ease;
+}
+
+/* Saat mouse lewat */
+.opsi-box:hover {
+    border-color: var(--labsi-accent);
+    background: var(--labsi-primary-light);
+}
+
+/* Saat opsi DIPILIH - ini yang bikin kelihatan "kepencet" */
+.opsi-input:checked + .opsi-box {
+    border-color: var(--labsi-primary);
+    background: var(--labsi-primary-light);
+    color: var(--labsi-primary-dark);
+    font-weight: 600;
+}
+.opsi-input:checked + .opsi-box .opsi-huruf {
+    background: var(--labsi-primary);
+    color: #ffffff;
+}
+
+/* Efek ditekan */
+.opsi-box:active {
+    transform: scale(0.99);
+}
+
+/* Aksesibilitas: kelihatan saat navigasi pakai tombol Tab */
+.opsi-input:focus-visible + .opsi-box {
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.35);
+}
+
+/* Kartu soal latihan yang belum dijawab (ditandai saat tombol Kumpulkan ditekan) */
+.soal-belum-dijawab {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+}
