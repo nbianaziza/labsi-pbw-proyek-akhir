@@ -1,4 +1,4 @@
-# LabSI - Laboratorium Sistem Informasi
+# LabSI One - Platform Pengelolaan Laboratorium Sistem Informasi
 
 Aplikasi web dinamis berbasis PHP Native (PDO) + MySQL/MariaDB + Tailwind CSS untuk pengelolaan praktikum:
 jadwal, modul, soal LP/LA, latihan soal, nilai, pengajuan pengulangan, dan pengumuman.
