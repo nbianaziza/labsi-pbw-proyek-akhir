@@ -9,15 +9,20 @@ Proyek ini dijalankan **secara lokal (localhost)** memakai XAMPP / Laragon dan t
 
 ## Cara menjalankan di XAMPP
 
-1. Salin folder `labsi` ke `C:\xampp\htdocs\labsi`.
-2. Buka XAMPP Control Panel, jalankan **Apache** dan **MySQL**.
-3. Buka `http://localhost/phpmyadmin`, pilih tab **Import**, pilih file `database/labsi.sql`, lalu klik **Go**.
+1. Download proyek: klik tombol hijau **Code** -> **Download ZIP** di halaman GitHub, lalu ekstrak.
+2. Ubah nama folder hasil ekstrak (`labsi-pbw-proyek-akhir-main`) menjadi labsi, lalu salin ke `C:\xampp\htdocs\` sehingga hasilnya `C:\xampp\htdocs\labsi`.
+   Pastikan di dalamnya langsung ada folder `admin`, `aslab`, `config`, dan seterusnya.
+3. Buka XAMPP Control Panel, jalankan **Apache** dan **MySQL**.
+4. Buka `http://localhost/phpmyadmin`, pilih tab **Import**, pilih file `database/labsi.sql`, lalu klik **Go**.
    File ini otomatis membuat database `labsi`, seluruh tabel, relasi (FK), dan data contoh (dummy).
-   Aman diimpor ulang kapan saja untuk mengembalikan data ke kondisi awal.
-4. Buka `http://localhost/labsi/`.
+5. Buka `http://localhost/labsi/` lalu login memakai akun demo di bawah..
 
-Koneksi database ada di `config/database.php` (default XAMPP: host `localhost`, user `root`, password kosong,
-database `labsi`). Kalau MySQL kamu memakai password, ubah `DB_PASS` di file itu.
+Catatan: kalau nama folder tidak diubah menjadi `labsi`, aplikasi tetap jalan, tetapi alamatnya mengikuti nama folder (misalnya `http://localhost/labsi-pbw-proyek-akhir-main/`).
+
+Koneksi database ada di `config/database.php` (default XAMPP: host `localhost`, user `root`, password kosong, database `labsi`). Kalau MySQL kamu memakai password, ubah `DB_PASS` di file itu.
+
+Laporan proyek (dokumentasi SDLC) ada di folder `laporan/`.
+
 
 ## Akun demo (semua password: `password123`)
 
