@@ -1,6 +1,4 @@
 -- LabSI - database lokal (XAMPP / phpMyAdmin)
--- file ini otomatis membuat database `labsi` lalu mengisi struktur tabel + data contoh (dummy).
--- aman diimpor ulang: tabel lama di database labsi dihapus dulu lalu dibuat ulang.
 CREATE DATABASE IF NOT EXISTS `labsi` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `labsi`;
 
